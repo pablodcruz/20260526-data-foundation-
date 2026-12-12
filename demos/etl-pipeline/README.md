@@ -55,9 +55,20 @@ python etl.py
 streamlit run dashboard.py
 ```
 
-The dashboard shows extract and transform metrics from the CSV even before Postgres
-is running. The Database tab connects to Postgres and previews loaded customers
-after the ETL pipeline has been run.
+### Try the dashboard without a database
+
+For a CSV-only lesson, skip steps 1, 3 and 4. Install the dependencies in step 2
+and launch Streamlit in step 5. No database connection is made on startup.
+
+- **Trace a row:** Compare Alice’s name and email with the source text, then
+  check why Carol has no output row. Look at Bob’s signup date and boolean.
+- **Tables:** Switch between extracted, cleaned and rejected records. The sample
+  reconciles to 10 input rows, 9 cleaned and 1 rejected. Validation does not
+  mean a row was written to the database.
+- **Patterns:** Compare countries and signup months for cleaned records only.
+- **Load:** Optional. Use a disposable demo database only. Preview connects
+  and can create missing tables. Load runs the existing upsert and refreshes
+  the preview. Neither button is needed for the CSV lesson.
 
 If Streamlit reports `ModuleNotFoundError: No module named 'psycopg2'`, install
 the demo dependencies in the same Python environment used to launch Streamlit:
